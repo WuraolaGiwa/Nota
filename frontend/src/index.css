@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #faf9f7;
+  --ink: #1a1918;
+  --ink-muted: #5c5a57;
+  --accent: #b8860b;
+  --accent-light: #d4af37;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  /* Light luxury — warm ivory editorial */
+  --ivory: #FAF7F2;
+  --warm-blush: #F2E4D8;
+  --champagne: #EDE0C4;
+  --espresso: #2C1A0E;
+  --gold: #B8965A;
+  --blush: #E8C4B0;
+  --warm-gray: #6B5B54;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--cream);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper / grain texture overlay — tactile, premium */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Hero stagger — ~150ms between elements */
+.hero-stagger-1 {
+  animation: heroStagger 0.6s ease-out 0ms forwards;
+  opacity: 0;
+}
+
+.hero-stagger-2 {
+  animation: heroStagger 0.6s ease-out 150ms forwards;
+  opacity: 0;
+}
+
+.hero-stagger-3 {
+  animation: heroStagger 0.6s ease-out 300ms forwards;
+  opacity: 0;
+}
+
+.hero-stagger-4 {
+  animation: heroStagger 0.6s ease-out 450ms forwards;
+  opacity: 0;
+}
+
+.hero-stagger-5 {
+  animation: heroStagger 0.6s ease-out 600ms forwards;
+  opacity: 0;
+}
+
+.hero-stagger-6 {
+  animation: heroStagger 0.6s ease-out 750ms forwards;
+  opacity: 0;
+}
+
+.hero-stagger-7 {
+  animation: heroStagger 0.6s ease-out 900ms forwards;
+  opacity: 0;
+}
+
+@keyframes heroStagger {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll hint bounce */
+.scroll-bounce {
+  animation: bounceSoft 2s ease-in-out infinite;
+}
+
+@keyframes bounceSoft {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Hero background — slow shifting gradient layers */
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-bg-layer-1 {
+  background: linear-gradient(160deg, var(--ivory) 0%, var(--warm-blush) 50%, var(--champagne) 100%);
+  animation: heroBgShift1 18s ease-in-out infinite;
+}
+
+.hero-bg-layer-2 {
+  background: linear-gradient(220deg, var(--warm-blush) 0%, var(--champagne) 40%, var(--ivory) 100%);
+  animation: heroBgShift2 18s ease-in-out infinite;
+}
+
+@keyframes heroBgShift1 {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes heroBgShift2 {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Staggered animation delays for results */
+.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.delay-3 {
+  animation-delay: 0.35s;
+}
+
+.delay-4 {
+  animation-delay: 0.5s;
+}
+
+.delay-5 {
+  animation-delay: 0.65s;
+}
+
+.delay-6 {
+  animation-delay: 0.8s;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ORBIT CONTAINER */
+.noteOrbit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+
+  --orbit: 160px;
+  --start: 0deg;
+  --speed: 16s;
+
+  animation: note-orbit var(--speed) linear infinite;
+  transform: rotate(var(--start));
+}
+
+@keyframes note-orbit {
+  from {
+    transform: rotate(var(--start));
+  }
+
+  to {
+    transform: rotate(calc(var(--start) + 360deg));
+  }
+}
+
+/* FLOATING EMOJI PILL */
+.notePill {
+  display: flex;
+  /* CHANGE from grid */
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  border-radius: 9999px;
+  border: 1px solid rgba(26, 26, 26, 0.14);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  animation: note-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes note-bob {
+
+  0%,
+  100% {
+    transform: translateX(var(--orbit)) translateY(0);
+  }
+
+  50% {
+    transform: translateX(var(--orbit)) translateY(-6px);
+  }
+}
